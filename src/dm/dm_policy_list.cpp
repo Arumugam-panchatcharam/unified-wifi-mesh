@@ -137,7 +137,7 @@ int dm_policy_list_t::set_config(db_client_t& db_client, const cJSON *obj_arr, v
 	int i, size;
 
     size = cJSON_GetArraySize(obj_arr);
-
+    printf("%s:%d [TRAFFIC_SEP] dm_policy_list_t::set_config, cJSON \n", __func__, __LINE__);
     for (i = 0; i < size; i++) {
         obj = cJSON_GetArrayItem(obj_arr, i);
         policy.decode(obj, parent_id);
@@ -151,7 +151,7 @@ int dm_policy_list_t::set_config(db_client_t& db_client, const cJSON *obj_arr, v
 int dm_policy_list_t::set_config(db_client_t& db_client, dm_policy_t& policy, void *parent_id)
 {
     dm_orch_type_t op;
-
+    printf("%s:%d [TRAFFIC_SEP] dm_policy_list_t::set_config , dm_policy_t \n", __func__, __LINE__);
     update_db(db_client, (op = get_dm_orch_type(db_client, policy)), policy.get_policy());
     update_list(policy, op);
 
@@ -266,7 +266,6 @@ int dm_policy_list_t::update_db(db_client_t& db_client, dm_orch_type_t op, void 
 	{
 		sta_mac_list_str[strlen(sta_mac_list_str) - 1] = 0;
 	}
-
     switch (op) {
         case dm_orch_type_db_insert:
             ret = insert_row(db_client, key, sta_mac_list_str, policy->policy, policy->interval, policy->rcpi_threshold, 
@@ -330,7 +329,7 @@ int dm_policy_list_t::sync_db(db_client_t& db_client, void *ctx)
 	em_short_string_t	sta_mac_str[EM_MAX_STA_PER_STEER_POLICY];	
 	unsigned int i;
     int rc = 0;
-
+    printf("%s:%d [TRAFFIC_SEP] dm_policy_list_t::sync_db  \n", __func__, __LINE__);
     while (db_client.next_result(ctx)) {
         memset(&policy, 0, sizeof(em_policy_t));
 

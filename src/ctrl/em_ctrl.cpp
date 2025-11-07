@@ -184,6 +184,7 @@ void em_ctrl_t::handle_set_policy(em_bus_event_t *evt)
     } else if ((num = m_data_model.analyze_set_policy(evt, pcmd)) == 0) {
         m_ctrl_cmd->send_result(em_cmd_out_status_no_change);
     } else if (m_orch->submit_commands(pcmd, static_cast<unsigned int> (num)) > 0) {
+        printf("%s:%d [TRAFFIC_SEP] handle_set_policy - submit commands\n", __func__, __LINE__);
         m_ctrl_cmd->send_result(em_cmd_out_status_success);
     } else {
         m_ctrl_cmd->send_result(em_cmd_out_status_not_ready);
@@ -476,6 +477,7 @@ void em_ctrl_t::handle_bus_event(em_bus_event_t *evt)
             break;
 
         case em_bus_event_type_set_policy:
+            printf("%s:%d [TRAFFIC_SEP] em_ctrl_t::handle_bus_event em_bus_event_type_set_policy\n", __func__, __LINE__);
             handle_set_policy(evt);
             break;
 

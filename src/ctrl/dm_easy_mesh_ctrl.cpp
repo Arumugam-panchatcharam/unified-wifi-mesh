@@ -611,11 +611,12 @@ int dm_easy_mesh_ctrl_t::analyze_set_policy(em_bus_event_t *evt, em_cmd_t *pcmd[
 	mac_addr_str_t mac_str;
 	
 	subdoc = &evt->u.subdoc;
-
+    printf("%s:%d [TRAFFIC_SEP] dm_easy_mesh_ctrl_t::analyze_set_policy\n", __func__, __LINE__);
 	do {
 		dm.reset();
 
 		if ((ret = dm.decode_config(subdoc, "SetPolicy", i, &num_devices)) < 0) {
+            printf("%s:%d [TRAFFIC_SEP] Decode Fail return code: %d\n", __func__, __LINE__, ret);
         	return ret;
     	}
 			

@@ -340,6 +340,7 @@ void em_t::proto_process(unsigned char *data, unsigned int len)
             break;
 
         case em_msg_type_map_policy_config_req:
+            printf("%s:%d: [TRAFFIC_SEP] em_t::proto_process, em_msg_type_map_policy_config_req\n", __func__, __LINE__);
             em_policy_cfg_t::process_msg(data, len);
             break;
 
@@ -486,6 +487,7 @@ void em_t::handle_ctrl_state()
             break;
 
 		case em_cmd_type_set_policy:
+            printf("%s:%d: [TRAFFIC_SEP] em_t::handle_ctrl_state, em_cmd_type_set_policy\n", __func__, __LINE__);
             em_policy_cfg_t::process_ctrl_state();
             break;
 

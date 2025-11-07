@@ -372,7 +372,7 @@ int em_cmd_cli_t::execute(char *result)
             if ((bevt->data_len = get_edited_node(node, "SetPolicy", info->buff)) < 0) {
                 printf("%s:%d: failed to open file at location:%s error:%d\n", __func__, __LINE__, param->u.args.fixed_args, errno);
             return -1;
-            }	
+            }
             break;
 
         case em_cmd_type_get_bss:
